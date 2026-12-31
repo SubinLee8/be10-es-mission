@@ -6,5 +6,5 @@ import org.springframework.data.elasticsearch.repository.ElasticsearchRepository
 //jpa 아님!
 public interface SearchProductRepository extends ElasticsearchRepository<SearchProduct, String> {
     Page<SearchProduct> findByName(String keyword, Pageable pageable);
-
+    Page<SearchProduct> findByNameAndCategory(String keyword, String category, Pageable pageable);
 }
