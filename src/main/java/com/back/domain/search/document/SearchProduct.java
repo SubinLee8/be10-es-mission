@@ -17,8 +17,11 @@ public class SearchProduct {
     @Id
     private String id;
 
-    //쪼개서 저장함. 낱말로.
-    @Field(type=FieldType.Text, analyzer = "korean_index_analyzer")
+    //낱말로 쪼개서 비교한다.
+    //korean_index_analyzer => 상품을 저장할 때
+    //korean_search_analyzer => 손님이 상품을 검색할 때
+    @Field(type=FieldType.Text, analyzer = "korean_index_analyzer",
+            searchAnalyzer = "korean_search_analyzer")
     private String name;
 
     //통째로 비교함. 정확한 처리.
