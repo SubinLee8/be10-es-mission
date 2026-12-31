@@ -42,7 +42,11 @@ public class SearchService {
         if(category!=null){
             return searchProductRepository.findByNameAndCategory(keyword,category, pageable);
         }
-        return searchProductRepository.findByName(keyword, pageable);
+        Page<SearchProduct> result = searchProductRepository.findByName(keyword, pageable);
+        if(result.getTotalElements()==0){
+            return searchProductRepository.findByNameFuzzy(keyword, pageable);
+        }
+        return result;
     }
 
     public void save(Product product){

@@ -28,5 +28,6 @@ public class SearchController {
     )
     {
         return searchService.search(keyword, category, PageRequest.of(page, size));
+
     }
 }
