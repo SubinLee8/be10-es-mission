@@ -6,11 +6,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,6 +23,12 @@ public class ProductController {
             @Positive int price
     ) {
     }
+    //프론트에 지정되어 있으므로 (params = "keyword") 바꾸지 않기
+    @GetMapping(params = "keyword")
+    public List<Product> search(@RequestParam @NotBlank String keyword){
+        return productService.search(keyword);
+    }
+
 
     @GetMapping
     public List<Product> findAll() {
