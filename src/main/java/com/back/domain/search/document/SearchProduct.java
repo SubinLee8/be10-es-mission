@@ -7,7 +7,9 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.annotations.Setting;
 
+@Setting(settingPath = "elasticsearch/products-settings.json")
 @Document(indexName = "products")
 @Getter
 @AllArgsConstructor
@@ -16,7 +18,7 @@ public class SearchProduct {
     private String id;
 
     //쪼개서 저장함. 낱말로.
-    @Field(type=FieldType.Text)
+    @Field(type=FieldType.Text, analyzer = "korean_index_analyzer")
     private String name;
 
     //통째로 비교함. 정확한 처리.
